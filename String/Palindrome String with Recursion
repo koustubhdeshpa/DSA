@@ -1,0 +1,21 @@
+// Geeks for geeks
+
+class Solution {
+    boolean isPalindrome(String s) {
+        // code here
+        int n=s.length();
+        if(n <=1){
+            return true;
+        }
+        return checkPalendrom(s,0,n-1);
+    }
+    
+    boolean checkPalendrom(String s,int left,int right){
+        if(left >= right){
+            return true;
+        }
+        if(s.charAt(left) != s.charAt(right)) return false;
+        
+        return checkPalendrom(s,left+1,right-1);
+    }
+}
